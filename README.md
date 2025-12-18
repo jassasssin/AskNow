@@ -1,0 +1,1 @@
+AskNow is a real-time audience engagement platform built on the MERN stack that enables attendees to anonymously ask and upvote questions, ensuring the most relevant topics are prioritized for the speaker.
