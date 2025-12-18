@@ -1,0 +1,374 @@
+/* --- 1. Import Futuristic Fonts from Google --- */
+/* Orbitron for headers (Sci-Fi look), Rajdhani for body text (Tech look) */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap');
+
+/* --- CSS Variables (Theming) --- */
+/* Using :root allows us to change the color scheme globally from one place. */
+:root {
+  --neon-cyan: #00f3ff;
+  --neon-purple: #bc13fe;
+  --bg-black: #050505;
+  --glass-bg: rgba(20, 20, 20, 0.7); /* Semi-transparent background for glass effect */
+  --card-bg: rgba(255, 255, 255, 0.05); /* Extremely subtle white tint */
+}
+
+/* --- 2. Global "Gaming" Reset --- */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-black);
+  
+  /* Background Pattern: Creating a Cyberpunk Grid */
+  /* We use two linear-gradients to draw 1px lines horizontally and vertically */
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px; /* Size of the grid squares */
+  
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+.App {
+  max-width: 700px;
+  margin: 0 auto; /* Centers the container */
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* --- 3. Header: The "HUD" Title --- */
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  margin: 0;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  
+  /* Text Shadow Layering: Creates a "Neon Glow" effect */
+  /* Layer 1: Tight cyan glow. Layer 2: Medium cyan glow. Layer 3: Wide purple haze. */
+  text-shadow: 
+    0 0 10px var(--neon-cyan),
+    0 0 20px var(--neon-cyan),
+    0 0 40px var(--neon-purple);
+  
+  /* Adds a subtle flickering animation to simulate a real neon sign */
+  animation: flicker 3s infinite alternate;
+}
+
+.header p {
+  color: var(--neon-purple);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* --- 4. Input Section: The "Command Line" --- */
+.input-section form {
+  display: flex; /* Aligns input and button side-by-side */
+  gap: 15px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.input-section input {
+  flex: 1; /* Takes up all remaining space */
+  padding: 15px 20px;
+  background: black;
+  border: 2px solid #333;
+  color: var(--neon-cyan);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 1.2rem;
+  border-radius: 5px;
+  outline: none;
+  transition: 0.3s;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5); /* Inner shadow for depth */
+}
+
+/* Focus State: Glows when user clicks inside */
+.input-section input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px var(--neon-cyan), inset 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+.input-section button {
+  padding: 15px 30px;
+  background: transparent;
+  color: var(--neon-cyan);
+  border: 2px solid var(--neon-cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: 0.3s;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.input-section button:hover {
+  background: var(--neon-cyan);
+  color: black;
+  box-shadow: 0 0 20px var(--neon-cyan);
+  transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* --- 5. Questions List: "Holo-Cards" --- */
+.questions-list h2 {
+  font-family: 'Orbitron', sans-serif;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+/* Main Card Styling - Incorporates Glassmorphism */
+.question-card {
+  display: flex;
+  align-items: center; /* Vertically center content */
+  justify-content: space-between; /* Spacing: Vote | Text | Controls */
+  
+  /* Glassmorphism: Blurs the background behind the card */
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* Safari support */
+  
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 5px solid var(--neon-purple); /* Accent border */
+  margin-bottom: 25px;
+  padding: 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative; 
+  
+  /* CRITICAL: overflow visible allows the 'Live Badge' to pop outside the card */
+  overflow: visible; 
+}
+
+.question-card:hover {
+  transform: scale(1.02); /* Slight zoom on hover */
+  border-left-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(188, 19, 254, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.question-text {
+  flex: 1; /* Text takes up the middle space */
+  padding: 0 20px;
+}
+
+.question-text p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #e0e0e0;
+}
+
+/* --- Voting Section --- */
+.vote-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 25px;
+  padding-right: 25px;
+  border-right: 1px solid rgba(255,255,255,0.1); /* Separator line */
+}
+
+.vote-box button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  color: #555; 
+  transition: 0.2s;
+}
+
+.vote-box button:hover {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px var(--neon-cyan);
+  transform: translateY(-3px);
+}
+
+.vote-box span {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: white;
+  margin-top: 5px;
+}
+
+/* --- Host Controls (Admin Buttons) --- */
+.host-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 100px;
+  justify-content: flex-end;
+}
+
+.btn-answer {
+  background: transparent;
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: 0.2s;
+}
+
+.btn-answer:hover { 
+  background: var(--neon-cyan); 
+  color: black; 
+  box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+.btn-done {
+  background: #ff0055;
+  border: none;
+  color: white;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  border-radius: 4px;
+  box-shadow: 0 0 10px #ff0055;
+  animation: pulse-red 1.5s infinite; /* Heartbeat animation */
+  transition: 0.2s;
+  white-space: nowrap; 
+}
+
+.btn-done:hover {
+  background: #ff2a70;
+  transform: scale(1.05);
+}
+
+/* --- LIVE STATUS STYLES (The Gold Card) --- */
+/* Highlights the question currently being answered */
+.question-card.answering {
+  border: 2px solid #ffd700; /* Gold Border */
+  background: rgba(255, 215, 0, 0.05); /* Tint */
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  transform: scale(1.02);
+  z-index: 10;
+  margin-top: 30px; /* Adds extra space to make it 'pop' out */
+  margin-bottom: 30px;
+}
+
+.live-badge {
+  position: absolute;
+  top: -14px; /* Positions the badge exactly on the top border */
+  right: 20px;
+  
+  background: #ff0000;
+  color: white;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  font-weight: bold;
+  
+  padding: 4px 12px;
+  border-radius: 12px; /* Pill shape */
+  border: 1px solid white;
+  
+  box-shadow: 0 0 15px #ff0000;
+  animation: flicker 1s infinite alternate;
+  z-index: 20;
+}
+
+/* --- THE "BAAM" ANIMATION (Explosion Exit) --- */
+/* Triggered when a question is marked as Done */
+.question-card.baam-exit {
+  animation: baam 0.6s forwards ease-in;
+  pointer-events: none; /* User cannot click it while it explodes */
+}
+
+@keyframes baam {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.1); /* 1. Swell up slightly... */
+    background: rgba(255, 0, 85, 0.4);
+    box-shadow: 0 0 50px rgba(255, 0, 85, 0.8);
+  }
+  100% {
+    transform: scale(0); /* 2. ...then shrink to nothing quickly */
+    opacity: 0;
+  }
+}
+
+/* --- Utility Animations --- */
+@keyframes flicker {
+  0% { opacity: 1; text-shadow: 0 0 10px var(--neon-cyan); }
+  50% { opacity: 0.8; text-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-purple); }
+  100% { opacity: 1; text-shadow: 0 0 10px var(--neon-cyan); }
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 10px #ff0055; }
+  50% { box-shadow: 0 0 20px #ff0055, 0 0 40px #ff0055; }
+  100% { box-shadow: 0 0 10px #ff0055; }
+}
+
+/* --- Authentication Components --- */
+
+/* 1. The "Moderator Login" Link (Glass Pill) */
+.moderator-link {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 8px 20px;
+  border-radius: 50px;
+  color: white;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(4px);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.moderator-link:hover {
+  background: white;
+  color: #2c3e50;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+  border-color: white;
+}
+
+/* 2. Login Page Button (Gradient) */
+.login-btn {
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 15px;
+  box-shadow: 0 4px 15px rgba(37, 117, 252, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.login-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(37, 117, 252, 0.5);
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+}
